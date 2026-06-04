@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<link rel="stylesheet" href="./lib/bootstrap.css">
+	<script src="./lib/bootstrap.js"></script>
+	<script src="./lib/jquery.js"></script>
+	<script src="./lib/vue.global.js"></script>
+	<script src="./lib/vue-router.global.js"></script>
+	<style>
+		body{
+			height: 100vh;
+			width: 100%;
+		}
+		#root{
+			height: 100%;
+			width: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;			
+		}
+	</style>
+</head>
+
+<body>
+<div id="root">
+
+	<router-view></router-view>
+</div>
+
+	<script type="module">
+		let { createApp } = Vue
+		let { createRouter, createWebHashHistory } = VueRouter
+
+		import Index from "./index.js"
+		import Quiz from "./quiz.js"
+		import Leaderboard from "./leaderboard.js"
+
+		let routes = [
+			{path:"/", name:"Index", component:Index},
+			{path:"/quiz/:mode", name:"Quiz", component:Quiz},
+			{ path: "/leaderboard/:mode", name: "Leaderboard", component: Leaderboard },
+		]
+
+		let router = createRouter({
+			history:createWebHashHistory(),
+			routes
+		})
+		createApp({}).use(router).mount("#root")
+	</script>
+</body>
+
+</html>
